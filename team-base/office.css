@@ -1,0 +1,245 @@
+/*
+ * The Office — SVG interactive office floor
+ * Her aesthetic: warm beige / orange palette.
+ * SVG handles all rendering; CSS for header, viewport, detail card, and SVG hover transitions.
+ */
+
+/* ----------------------------------------------------------------- */
+/* Variables                                                           */
+/* ----------------------------------------------------------------- */
+.office-wrap {
+  --viewport-orange: #c65a43;
+  --foreground: #F2E8E3;
+  --text-on-white: #2d2520;
+  --text-on-white-muted: #6b5d54;
+  --font-family: var(--font-dm-sans), 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  position: fixed;
+  inset: 0;
+  background: #e8ddd5;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ----------------------------------------------------------------- */
+/* Header bar                                                          */
+/* ----------------------------------------------------------------- */
+.office-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 14px 24px;
+  background: var(--foreground);
+  border-bottom: 1px solid rgba(45, 37, 32, 0.08);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.office-title {
+  font-size: 20px;
+  font-weight: 100;
+  letter-spacing: 0.15em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--viewport-orange);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.office-title sup {
+  font-size: 0.4em;
+  -webkit-text-stroke-width: 0.8px;
+}
+
+.office-title-center {
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--text-on-white-muted);
+  font-family: var(--font-family);
+}
+
+.office-hire-btn {
+  justify-self: end;
+  padding: 8px 20px;
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--viewport-orange);
+  border: 1px solid var(--viewport-orange);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.office-hire-btn:hover {
+  background: #b8503c;
+  border-color: #b8503c;
+  transform: scale(1.03);
+}
+
+.office-hire-btn:active {
+  transform: scale(0.97);
+}
+
+/* ----------------------------------------------------------------- */
+/* SVG viewport (wraps TransformWrapper)                               */
+/* ----------------------------------------------------------------- */
+.office-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #e8ddd5;
+}
+
+/* ----------------------------------------------------------------- */
+/* SVG hover transitions                                               */
+/* ----------------------------------------------------------------- */
+.employee-desk {
+  transition: filter 0.2s ease;
+  cursor: grab;
+}
+
+.employee-desk-dragging {
+  cursor: grabbing;
+  opacity: 0.9;
+  transition: none;
+}
+
+.hire-desk-group {
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.hire-desk-group:hover {
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------------- */
+/* Detail card                                                         */
+/* ----------------------------------------------------------------- */
+.desk-detail-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 37, 32, 0.3);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.desk-detail-card {
+  background: #F2E8E3;
+  padding: 28px 32px;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(45, 37, 32, 0.25);
+  min-width: 280px;
+  max-width: 340px;
+  position: relative;
+  font-family: var(--font-family);
+}
+
+.detail-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--text-on-white-muted);
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+.detail-close:hover {
+  color: var(--text-on-white);
+}
+
+.detail-name {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-on-white);
+  margin: 0 0 12px;
+}
+
+.detail-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-on-white-muted);
+  margin-bottom: 8px;
+}
+
+.detail-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.detail-dot-running { background: #4ade80; box-shadow: 0 0 4px rgba(74, 222, 128, 0.5); }
+.detail-dot-starting { background: #f59e0b; box-shadow: 0 0 4px rgba(245, 158, 11, 0.4); }
+.detail-dot-stopped { background: #9b8a82; }
+
+.detail-task {
+  font-size: 13px;
+  color: var(--text-on-white-muted);
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.detail-open-btn {
+  width: 100%;
+  padding: 10px 20px;
+  font-family: var(--font-family);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--viewport-orange);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.detail-open-btn:hover {
+  background: #b8503c;
+}
+
+/* ----------------------------------------------------------------- */
+/* Responsive                                                          */
+/* ----------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .office-header {
+    padding: 12px 16px;
+  }
+
+  .office-title {
+    font-size: 16px;
+  }
+
+  .office-title-sub {
+    font-size: 12px;
+  }
+}
+
+/* ----------------------------------------------------------------- */
+/* Reduced motion                                                      */
+/* ----------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .employee-desk {
+    transition-duration: 0.01ms !important;
+  }
+
+  svg animate {
+    animation-duration: 0.01ms !important;
+  }
+}
